@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Surprise</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      background-color: #fff0f5;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 1;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: pink;
+      clip-path: polygon(50% 0%, 100% 40%, 80% 100%, 50% 80%, 20% 100%, 0% 40%);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .kiss {
+      font-size: 40px;
+      animation: kiss 1s infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes kiss {
+      from { transform: scale(1); }
+      to { transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-container"></div>
+  <div class="container">
+    <div id="page1" class="page active">
+      <h1>Guess who loves you?</h1>
+      <button onclick="nextPage()">Me</button>
+      <button onclick="nextPage()">Only Me</button>
+    </div>
+
+    <div id="page2" class="page">
+      <h1>💕💕💕</h1>
+        <h2>You guessed it right! You are all mine! only "MINEE"🫣 and i am all "YOURS" 🫴🏻🤍</h2>
+      <button onclick="nextPage()">Next</button>
+    </div>
+
+    <div id="page3" class="page">
+      <h1>Love you pattu UMMAHHHHH!!😉💋</h1>
+      <div class="kiss">💋</div>
+      <div class="kiss">💋</div>
+      <div class="kiss">💋</div>
+      <button onclick="nextPage()">Next</button>
+    </div>
+
+    <div id="page4" class="page">
+      <h2>Enaku ne thn Venum kalyanam panikariya enaa🫣🫴🏻🤍</h2>
+      <button onclick="showYes()">Yes</button>
+      <button onclick="showNo()">No!!!</button>
+    </div>
+
+    <div id="page5" class="page">
+      <h1>💍</h1>
+      <h2>We are officially married babyy😉🤍</h2>
+    </div>
+
+    <div id="page6" class="page">
+      <h1>You have no other choice 🔪🔪🔪🔪</h1>
+        <h1>marry me idiot</h1>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+
+    function nextPage() {
+      document.getElementById(`page${currentPage}`).classList.remove('active');
+      currentPage++;
+      document.getElementById(`page${currentPage}`).classList.add('active');
+    }
+
+    function showYes() {
+      document.getElementById('page4').classList.remove('active');
+      document.getElementById('page5').classList.add('active');
+    }
+
+    function showNo() {
+      document.getElementById('page4').classList.remove('active');
+      document.getElementById('page6').classList.add('active');
+    }
+
+    // Flying hearts logic
+    const heartsContainer = document.querySelector('.hearts-container');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 200);
+  </script>
+</body>
+</html>
